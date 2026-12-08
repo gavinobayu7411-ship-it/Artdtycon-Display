@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
+  <title>NEXORA DISPLAY</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">N</span>
+        <span>NEXORA <b>DISPLAY</b><small>WIRELESS DISPLAY SYSTEM</small></span>
+      </a>
+      <div class="top-status"><span class="status-dot"></span><span id="connectionStatus">OFFLINE</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">LOCAL NETWORK • WEBRTC</div>
+          <h1>Your screens.<br><span>One connected space.</span></h1>
+          <p>Hubungkan layar antarperangkat melalui browser dan jaringan lokal.</p>
+        </div>
+        <div class="hero-orb"><div class="orb-inner"><span>ND</span></div></div>
+      </section>
+
+      <section class="control-panel">
+        <div class="section-heading">
+          <div><span class="eyebrow">01 / CONNECTION</span><h2>Device connection</h2></div>
+          <span class="secure-label"><span class="status-dot"></span> PRIVATE ROOM</span>
+        </div>
+        <div class="connect-grid">
+          <label class="field">
+            <span>ROOM CODE</span>
+            <input id="roomCode" maxlength="32" value="NEXORA-01" autocomplete="off" spellcheck="false">
+          </label>
+          <button id="connectBtn" class="button button-primary">Connect <span>↗</span></button>
+          <button id="disconnectBtn" class="button button-quiet" disabled>Disconnect</button>
+        </div>
+        <p class="hint">Gunakan kode ruangan yang sama pada semua perangkat yang ingin dihubungkan.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div><span class="eyebrow">02 / LIVE WORKSPACE</span><h2>Connected displays <span id="peerCount" class="count">0</span></h2></div>
+          <button id="fullscreenBtn" class="button button-quiet small" disabled>⛶ Fullscreen</button>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">▣</div>
+          <h3>Waiting for a device</h3>
+          <p>Hubungkan perangkat lain menggunakan kode ruangan yang sama.</p>
+        </div>
+        <div id="displayGrid" class="display-grid"></div>
+      </section>
+
+      <section class="share-panel">
+        <div class="share-copy">
+          <span class="eyebrow">03 / SHARE YOUR SCREEN</span>
+          <h2>Send this screen</h2>
+          <p>Bagikan layar perangkat ini ke perangkat lain yang berada di ruangan yang sama.</p>
+          <div class="capability-note">Audio sistem akan dikirim jika browser dan perangkat mendukungnya.</div>
+        </div>
+        <div class="share-actions">
+          <button id="shareBtn" class="button button-primary" disabled><span class="button-icon">▣</span> Share screen</button>
+          <button id="stopShareBtn" class="button button-danger" disabled>Stop sharing</button>
+          <div id="shareStatus" class="share-status">Belum membagikan layar</div>
+        </div>
+      </section>
+
+      <footer>
+        <span>NEXORA DISPLAY <b>V1.0</b></span>
+        <span>LOCAL-FIRST • WEBRTC</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
